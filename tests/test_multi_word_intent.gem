@@ -1,0 +1,6 @@
+contract TestContract {
+ intent: Verify that a user has an active subscription and sufficient balance
+ inputs: userId, subscriptionId
+ guarantees: userStatus == 'active', balance > 0
+ constraints: subscriptionStatus == 'expired', userId == null
+}

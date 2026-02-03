@@ -1,0 +1,17 @@
+contract InvalidContract {
+  intent: "Test invalid contract"
+  inputs: userId  # subscription is missing
+  derived:
+    isActive = subscription == "active"  # subscription not in inputs
+  guarantees:
+    isActive == true
+  constraints:
+    userId in [0, -1]
+}
+
+contract AnotherInvalid {
+  intent: "Test duplicate inputs"
+  inputs: userId, userId  # Duplicate input
+  guarantees:
+    userId > 0
+}

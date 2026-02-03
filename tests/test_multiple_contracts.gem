@@ -1,0 +1,21 @@
+contract FirstContract {
+  intent: "First valid contract"
+  inputs: userId, subscription
+  derived:
+    isActive = subscription == "active"
+  guarantees:
+    isActive == true
+  constraints:
+    userId in [0, -1]
+}
+
+contract SecondContract {
+  intent: "Second valid contract"
+  inputs: age, role
+  derived:
+    isAdult = age >= 18
+  guarantees:
+    isAdult == true
+  constraints:
+    role in ["invalid", "banned"]
+}

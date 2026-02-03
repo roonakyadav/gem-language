@@ -1,0 +1,12 @@
+contract ValidUserAccess {
+  intent: "Control user access for valid users"
+  inputs: userId, subscription, age
+  derived:
+    isAdult = age >= 18,
+    isActive = subscription == "active"
+  guarantees:
+    isAdult == true,
+    isActive == true
+  constraints:
+    userId in [0, -1]
+}
